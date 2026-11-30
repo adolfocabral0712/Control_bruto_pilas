@@ -7,9 +7,6 @@
   "observability": {
     "enabled": true
   },
-  "vars": {
-    "ALLOWED_ORIGINS": "https://adolfocabral0712.github.io"
-  },
   "secrets": {
     "required": ["DROPBOX_JSON_URL"]
   }
