@@ -7,6 +7,10 @@
   "observability": {
     "enabled": true
   },
+  "assets": {
+    "directory": "./public",
+    "run_worker_first": ["/api/*"]
+  },
   "secrets": {
     "required": ["DROPBOX_JSON_URL"]
   }
