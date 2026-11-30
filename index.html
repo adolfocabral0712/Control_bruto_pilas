@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CONTROL BRUTO PILAS | FAS</title>
+<style>
+:root{--forest:#244b3b;--forest2:#18392d;--orange:#c65312;--gold:#d5a451;--ink:#202522;--muted:#718078;--paper:#f3f2ed;--card:#fffefa;--line:#e5e6df;--soft:#edf2ed;--shadow:0 10px 30px #18392d0d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input{font:inherit}header{background:linear-gradient(120deg,var(--forest2),var(--forest));color:white;padding:25px clamp(18px,4vw,54px) 27px;border-bottom:4px solid var(--gold)}.head{max-width:1500px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px}.eyebrow{color:#e7c98e;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700}.title{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:5px 0 0;font-weight:750}.subtitle{color:#d3dfd7;margin:8px 0 0;font-size:13px}.header-actions{display:flex;align-items:center;gap:12px}.update{border:1px solid #ffffff60;background:#ffffff15;color:white;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:650}.update:hover{background:#ffffff26}.updated{font-size:11px;color:#c9d8ce;white-space:nowrap}.wrap{max-width:1500px;padding:22px clamp(14px,3vw,42px) 45px;margin:auto}.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.filters{padding:17px 18px 18px;margin-bottom:17px}.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.section-head h2{font-size:14px;margin:0;font-weight:750}.clear{border:0;background:none;color:var(--forest);font-size:12px;font-weight:700;cursor:pointer}.filter-grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:12px}.field label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin:0 0 6px}.field select,.field input{width:100%;min-height:40px;border:1px solid #dfe3dc;background:white;border-radius:8px;padding:8px 10px;color:var(--ink);outline:none}.field select:focus,.field input:focus{border-color:#71917f;box-shadow:0 0 0 3px #244b3b14}.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}.metric{padding:15px 17px;min-height:94px}.metric-label{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}.metric-value{font-size:25px;font-weight:750;line-height:1.2;margin-top:6px;color:var(--forest)}.metric-note{font-size:11px;color:var(--muted);margin-top:3px}.table-panel{overflow:hidden}.table-top{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--line)}.table-title{font-size:15px;font-weight:750;margin:0}.table-meta{font-size:12px;color:var(--muted);margin-top:3px}.search{width:min(280px,40vw);height:38px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff}.table-wrap{overflow:auto;max-height:65vh}table{width:100%;border-collapse:separate;border-spacing:0;min-width:980px;font-variant-numeric:tabular-nums}thead th{position:sticky;top:0;background:#eef2ed;color:var(--forest2);z-index:1;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:11px 13px;border-bottom:1px solid #d9dfd8;white-space:nowrap;cursor:pointer}thead th.num,tbody td.num,tfoot td.num{text-align:right}thead th .sort{color:#9aa79e;margin-left:4px}tbody td,tfoot td{padding:10px 13px;border-bottom:1px solid #edf0eb;white-space:nowrap}tbody tr:hover{background:#f7f8f4}tbody td.origin{max-width:280px;overflow:hidden;text-overflow:ellipsis}tbody td.pile{font-weight:700;color:var(--forest)}tbody td.high{color:var(--orange);font-weight:700}tbody td.gross-low{background:#fbe0dc;color:#a52b1b;font-weight:750}tfoot td{position:sticky;bottom:0;background:#f2f4ef;font-weight:750;border-top:1px solid #d9dfd8;border-bottom:0}.empty{text-align:center;padding:35px;color:var(--muted)}.status{margin:12px 2px 0;color:var(--muted);font-size:11px}.error{color:#a83820;background:#fff0eb;border:1px solid #f1c8ba;border-radius:9px;padding:12px 14px;margin-bottom:15px;display:none}.loader{color:#dce7df;font-size:12px}.footnote{margin:13px 2px 0;color:var(--muted);font-size:11px}@media(max-width:900px){.filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.head{align-items:flex-start;flex-direction:column}.header-actions{width:100%;justify-content:space-between}.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.summary{gap:9px}.metric{padding:12px;min-height:85px}.metric-value{font-size:21px}.table-top{align-items:flex-start;flex-direction:column}.search{width:100%}.wrap{padding-top:15px}}
+#pileSummaryTable th,#pileSummaryTable td{text-align:center!important}
+#pileSummaryTable thead th{white-space:normal;line-height:1.15;vertical-align:middle}
+#detailTable th,#detailTable td{text-align:center!important}
+/* Diseño compacto: reducir alturas de paneles, controles y filas */
+body{font-size:11px;line-height:1.2}
+header{padding:12px clamp(14px,3vw,34px) 13px;border-bottom-width:2px}
+.eyebrow{font-size:9px}.title{font-size:clamp(27px,3vw,36px);margin-top:2px}.subtitle{font-size:10px;margin:3px 0 0}
+.header-actions{gap:7px}.update{font-size:10px;padding:6px 9px;border-radius:6px}.updated{font-size:9px}
+.wrap{padding:12px clamp(10px,2vw,24px) 22px}
+.panel{border-radius:9px}.filters{padding:9px 10px;margin-bottom:9px}.section-head{margin-bottom:7px}.section-head h2{font-size:15px}.clear{font-size:12px}
+.filter-grid{gap:7px}.field label{font-size:11px;margin-bottom:4px}.field select,.field input{min-height:34px;padding:5px 8px;border-radius:6px;font-size:12px}
+.summary{gap:7px;margin-bottom:9px}.metric{padding:9px 11px;min-height:72px}.metric-label{font-size:11px}.metric-value{font-size:24px;line-height:1.08;margin-top:4px}.metric-note{font-size:11px;margin-top:2px}
+.table-top{padding:8px 10px;gap:8px}.table-title{font-size:12px}.table-meta{font-size:9px;margin-top:1px}.search{height:29px;padding:4px 7px;font-size:10px;border-radius:6px}
+#pileMeta,#tableMeta{font-size:14px;line-height:1.2;margin-top:4px}
+.table-wrap{max-height:65vh}
+table{font-size:14px;line-height:1.1}
+thead th{font-size:14px;letter-spacing:.02em;padding:4px 6px}
+tbody tr,tfoot tr{height:16px!important}tbody td,tfoot td{box-sizing:border-box!important;height:16px!important;min-height:16px!important;max-height:16px!important;padding:0 4px!important;line-height:16px!important;font-size:14px!important;vertical-align:middle;overflow:hidden}
+thead th .sort{margin-left:2px}.empty{padding:10px;font-size:10px}
+.status{margin:7px 2px 0;font-size:9px}.footnote{margin:8px 2px 0;font-size:9px;line-height:1.2}
+@media(max-width:580px){.wrap{padding:9px 8px 16px}.filters{padding:8px}.filter-grid{gap:6px}.summary{gap:6px}.metric{padding:8px;min-height:68px}.metric-label{font-size:10px}.metric-value{font-size:21px}.metric-note{font-size:10px}.section-head h2{font-size:14px}.clear{font-size:11px}.field label{font-size:10px}.table-top{padding:7px 8px}.table-wrap{max-height:68vh}}
+</style>
+</head>
+<body>
+<header><div class="head"><div><h1 class="title">CONTROL BRUTO PILAS</h1><p class="subtitle">Análisis de bruto por origen, pila, producto y remito de origen</p></div><div class="header-actions"><span class="updated" id="updated">Conectando con los datos…</span><button class="update" id="refresh">↻ Actualizar datos</button></div></div></header>
+<main class="wrap">
+<div class="error" id="error"></div>
+<section class="panel filters"><div class="section-head"><h2>Filtros</h2><button class="clear" id="clear">Quitar filtros</button></div><div class="filter-grid">
+<div class="field"><label for="year">Año de liquidación</label><select id="year"><option value="">Todos</option></select></div>
+<div class="field"><label for="month">Mes de liquidación</label><select id="month"><option value="">Todos</option></select></div>
+<div class="field"><label for="monthName">Mes</label><select id="monthName"><option value="">Todos</option></select></div>
+<div class="field"><label for="fortnight">Quincena</label><select id="fortnight"><option value="">Todas</option></select></div>
+<div class="field"><label for="origin">Origen</label><select id="origin"><option value="">Todos</option></select></div>
+</div></section>
+<section class="summary">
+<div class="panel metric"><div class="metric-label">Bruto total</div><div class="metric-value" id="grossTotal">—</div><div class="metric-note">Suma del bruto en la selección</div></div>
+<div class="panel metric"><div class="metric-label">Remitos de origen</div><div class="metric-value" id="remitCount">—</div><div class="metric-note">Registros con remito de origen</div></div>
+<div class="panel metric"><div class="metric-label">Bruto &gt; 45.000</div><div class="metric-value" id="overCount">—</div><div class="metric-note">Cantidad de registros</div></div>
+<div class="panel metric"><div class="metric-label">Pilas / productos</div><div class="metric-value" id="pileCount">—</div><div class="metric-note">Combinaciones distintas</div></div>
+</section>
+<section class="panel table-panel"><div class="table-top"><div><h2 class="table-title">Detalle agrupado</h2><div class="table-meta" id="tableMeta">Cargando…</div></div><input class="search" id="search" placeholder="Buscar en la tabla…" aria-label="Buscar en la tabla"></div><div class="table-wrap"><table id="detailTable"><thead><tr>
+<th data-key="origen">Origen <span class="sort">↕</span></th><th data-key="pila">Pila <span class="sort">↕</span></th><th data-key="producto">Producto <span class="sort">↕</span></th><th data-key="remito">Remito <span class="sort">↕</span></th><th data-key="remitoOrigen">Remito origen <span class="sort">↕</span></th><th class="num" data-key="bruto">Bruto <span class="sort">↕</span></th><th class="num" data-key="promedio">Promedio bruto pila <span class="sort">↕</span></th>
+</tr></thead><tbody id="rows"><tr><td class="empty" colspan="7">Cargando datos…</td></tr></tbody><tfoot id="totals"></tfoot></table></div></section>
+<section class="panel table-panel" style="margin-top:17px"><div class="table-top"><div><h2 class="table-title">Resumen por pila</h2><div class="table-meta" id="pileMeta">Se actualizará con los filtros seleccionados</div></div></div><div class="table-wrap"><table id="pileSummaryTable"><thead><tr><th>Pila<br>&nbsp;</th><th>Producto<br>&nbsp;</th><th class="num">Bruto<br>total</th><th class="num">Promedio<br>bruto</th><th class="num">Cuenta remito<br>origen</th><th class="num">Bruto<br>&gt; 45.000</th><th class="num">% VIAJES<br>MAYORES A 45000</th><th class="num">Bruto<br>&lt; 45.000</th><th class="num">Promedio bruto<br>&lt; 45.000</th><th class="num">Máximo<br>bruto</th><th class="num">Mínimo<br>bruto</th></tr></thead><tbody id="pileRows"><tr><td class="empty" colspan="11">Cargando datos…</td></tr></tbody><tfoot id="pileTotals"></tfoot></table></div></section>
+<p class="footnote">El promedio bruto de pila del detalle se calcula para cada combinación de origen, pila y producto. En el resumen, “Bruto &lt; 45.000” cuenta los registros con bruto menor a 45.000; “Promedio bruto &lt; 45.000” promedia esos mismos registros. Los registros sin remito de origen se conservan en bruto, pero no suman en la cuenta de remitos.</p>
+<div class="status" id="status"></div>
+</main>
+<script>
+(() => {
+  const API_URL = 'https://control-bruto-pilas.fas-uy.workers.dev/api/liquidacion-fletes';
+  const MONTHS = {1:'ENERO',2:'FEBRERO',3:'MARZO',4:'ABRIL',5:'MAYO',6:'JUNIO',7:'JULIO',8:'AGOSTO',9:'SETIEMBRE',10:'OCTUBRE',11:'NOVIEMBRE',12:'DICIEMBRE'};
+  const $ = id => document.getElementById(id);
+  const fmt = new Intl.NumberFormat('es-UY',{maximumFractionDigits:0});
+  const oneDec = new Intl.NumberFormat('es-UY',{minimumFractionDigits:1,maximumFractionDigits:1});
+  const pctFmt = new Intl.NumberFormat('es-UY',{minimumFractionDigits:1,maximumFractionDigits:1});
+  let records = [], viewRows = [], sortKey='remito', sortDir=1;
+  const controls = ['year','month','monthName','fortnight','origin'];
+  const norm = value => value == null ? '' : String(value).trim();
+  const num = value => { const n=Number(value); return Number.isFinite(n)?n:0; };
+  function options(id, values, labelFn=x=>x, sortFn=null){
+    const select=$(id), first=select.options[0]; select.replaceChildren(first);
+    if(sortFn) values.sort(sortFn); else values.sort((a,b)=>String(a).localeCompare(String(b),'es',{numeric:true,sensitivity:'base'}));
+    for(const value of values){const o=document.createElement('option');o.value=String(value);o.textContent=labelFn(value);select.append(o);}
+  }
+  function populateFilters(data){
+    options('year',[...new Set(data.map(r=>r.anio_liquidacion).filter(v=>v!=null))],x=>x,(a,b)=>Number(a)-Number(b));
+    options('month',[...new Set(data.map(r=>r.mes_liquidacion).filter(v=>v!=null))],x=>x,(a,b)=>Number(a)-Number(b));
+    options('monthName',[...new Set(data.map(r=>norm(r.mes_nombre)).filter(Boolean))],x=>x,(a,b)=>Object.keys(MONTHS).find(k=>MONTHS[k]===a)-Object.keys(MONTHS).find(k=>MONTHS[k]===b));
+    options('fortnight',[...new Set(data.map(r=>r.quincena).filter(v=>v!=null))],x=>`Quincena ${x}`,(a,b)=>Number(a)-Number(b));
+    const latestPeriod=data
+      .filter(r=>r.anio_liquidacion!=null&&r.mes_liquidacion!=null)
+      .reduce((latest,r)=>{
+        const year=Number(r.anio_liquidacion),month=Number(r.mes_liquidacion);
+        if(!Number.isFinite(year)||!Number.isFinite(month))return latest;
+        if(!latest||year>latest.year||(year===latest.year&&month>latest.month))return {year,month};
+        return latest;
+      },null);
+    if(latestPeriod){
+      const latestYear=String(latestPeriod.year),latestMonth=String(latestPeriod.month);
+      if([...$('year').options].some(option=>option.value===latestYear))$('year').value=latestYear;
+      if([...$('month').options].some(option=>option.value===latestMonth))$('month').value=latestMonth;
+    }
+    updateOriginOptions(data);
+  }
+  function matchesOtherFilters(r){return (
+    (! $('year').value || String(r.anio_liquidacion) === $('year').value) &&
+    (! $('month').value || String(r.mes_liquidacion) === $('month').value) &&
+    (! $('monthName').value || norm(r.mes_nombre) === $('monthName').value) &&
+    (! $('fortnight').value || String(r.quincena) === $('fortnight').value)
+  );}
+  function updateOriginOptions(data=records){
+    const previous=$('origin').value;
+    const origins=[...new Set(data.filter(matchesOtherFilters).map(r=>norm(r.origen)).filter(Boolean))];
+    options('origin',origins,x=>x);
+    if(origins.includes(previous))$('origin').value=previous;
+    else $('origin').value='';
+  }
+  function selectedData(){return records.filter(r=>matchesOtherFilters(r)&&(! $('origin').value||norm(r.origen)===$('origin').value));}
+  function aggregate(data){
+    const groups=new Map(), piles=new Map();
+    for(const r of data){
+      const origen=norm(r.origen), pila=norm(r.pila_origen), producto=norm(r.nombre_prod), remito=norm(r.remito), remitoOrigen=norm(r.remito_origen);
+      const pileKey=JSON.stringify([origen,pila,producto]);
+      let p=piles.get(pileKey); if(!p){p={sum:0,n:0};piles.set(pileKey,p);} p.sum+=num(r.bruto);p.n++;
+      const key=JSON.stringify([origen,pila,producto,remito,remitoOrigen]);
+      let g=groups.get(key); if(!g){g={origen,pila,producto,remito,remitoOrigen,bruto:0,cuenta:0,mayor:0,pileKey};groups.set(key,g);}
+      g.bruto+=num(r.bruto); if(remitoOrigen)g.cuenta++; if(num(r.bruto)>45000)g.mayor++;
+    }
+    return [...groups.values()].map(g=>({...g,promedio:piles.get(g.pileKey).sum/piles.get(g.pileKey).n}));
+  }
+  function aggregateByPile(data){
+    const groups=new Map();
+    for(const r of data){
+      const pila=norm(r.pila_origen)||'Sin pila';
+      const producto=norm(r.nombre_prod)||'Sin producto';
+      const key=JSON.stringify([pila,producto]);
+      let g=groups.get(key);
+      if(!g){g={pila,producto,bruto:0,registros:0,cuenta:0,mayor:0,menorSum:0,menorCount:0,maximo:null,minimo:null};groups.set(key,g);}
+      const bruto=num(r.bruto);g.bruto+=bruto;g.registros++;g.maximo=g.maximo===null?bruto:Math.max(g.maximo,bruto);g.minimo=g.minimo===null?bruto:Math.min(g.minimo,bruto);if(norm(r.remito_origen))g.cuenta++;if(bruto>45000)g.mayor++;if(bruto<45000){g.menorSum+=bruto;g.menorCount++;}
+    }
+    return [...groups.values()].map(g=>({...g,promedio:g.registros?g.bruto/g.registros:0,promedioMenor:g.menorCount?g.menorSum/g.menorCount:null})).sort((a,b)=>String(a.pila).localeCompare(String(b.pila),'es',{numeric:true,sensitivity:'base'})||String(a.producto).localeCompare(String(b.producto),'es',{numeric:true,sensitivity:'base'}));
+  }
+  function render(){
+    const data=selectedData(), rows=aggregate(data), query=$('search').value.trim().toLocaleLowerCase('es');
+    const gross=data.reduce((s,r)=>s+num(r.bruto),0), remits=data.filter(r=>norm(r.remito_origen)).length, over=data.filter(r=>num(r.bruto)>45000).length;
+    const combos=new Set(data.map(r=>JSON.stringify([norm(r.origen),norm(r.pila_origen),norm(r.nombre_prod)])));
+    $('grossTotal').textContent=fmt.format(gross); $('remitCount').textContent=fmt.format(remits); $('overCount').textContent=fmt.format(over); $('pileCount').textContent=fmt.format(combos.size);
+    const filtered=rows.filter(r=>!query||[r.origen,r.pila,r.producto,r.remito,r.remitoOrigen].join(' ').toLocaleLowerCase('es').includes(query));
+    filtered.sort((a,b)=>{const x=a[sortKey]??'',y=b[sortKey]??'';return (typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'es',{numeric:true,sensitivity:'base'}))*sortDir;});
+    viewRows=filtered;
+    $('tableMeta').textContent=`${fmt.format(filtered.length)} grupos · ${fmt.format(data.length)} registros filtrados`;
+    const body=$('rows');body.replaceChildren();
+    if(!filtered.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.className='empty';td.textContent=data.length?'No hay filas que coincidan con la búsqueda.':'No hay registros para los filtros seleccionados.';tr.append(td);body.append(tr);}
+    else {const frag=document.createDocumentFragment();for(const r of filtered){const tr=document.createElement('tr');
+      const vals=[r.origen||'—',r.pila||'—',r.producto||'—',r.remito||'—',r.remitoOrigen||'—'];
+      vals.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===0)td.className='origin';if(i===1)td.className='pile';tr.append(td);});
+      [[r.bruto,fmt.format(r.bruto)],[r.promedio,fmt.format(r.promedio)]].forEach(([v,label],i)=>{const td=document.createElement('td');td.className='num'+((i===0&&r.bruto<45000)||(i===1&&r.promedio<45000)?' gross-low':'');td.textContent=label;tr.append(td);});frag.append(tr);}body.append(frag);}
+    const total=$('totals');total.replaceChildren();if(filtered.length){const tr=document.createElement('tr');const label=document.createElement('td');label.colSpan=5;label.textContent='TOTAL';tr.append(label);
+      const sum=filtered.reduce((s,r)=>s+r.bruto,0), weighted=filtered.reduce((s,r)=>s+r.promedio,0)/filtered.length;
+      for(const v of [fmt.format(sum),fmt.format(weighted)]){const td=document.createElement('td');td.className='num';td.textContent=v;tr.append(td);}total.append(tr);}
+    const pileGroups=aggregateByPile(data), pileBody=$('pileRows');pileBody.replaceChildren();
+    $('pileMeta').textContent=`${fmt.format(pileGroups.length)} combinaciones de pila y producto · ${fmt.format(data.length)} registros de la selección actual`;
+    if(!pileGroups.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=11;td.className='empty';td.textContent='No hay registros para los filtros seleccionados.';tr.append(td);pileBody.append(tr);}
+    else {const frag=document.createDocumentFragment();for(const g of pileGroups){const tr=document.createElement('tr');const pile=document.createElement('td');pile.className='pile';pile.textContent=g.pila;tr.append(pile);const product=document.createElement('td');product.textContent=g.producto;tr.append(product);
+      [[g.bruto,fmt.format(g.bruto)],[g.promedio,fmt.format(g.promedio)],[g.cuenta,fmt.format(g.cuenta)],[g.mayor,fmt.format(g.mayor)],[g.cuenta?pctFmt.format(g.mayor/g.cuenta*100)+'%':'—',g.cuenta?pctFmt.format(g.mayor/g.cuenta*100)+'%':'—'],[g.menorCount,fmt.format(g.menorCount)],[g.promedioMenor,g.promedioMenor===null?'—':fmt.format(g.promedioMenor)],[g.maximo,fmt.format(g.maximo)],[g.minimo,fmt.format(g.minimo)]].forEach(([v,label],i)=>{const td=document.createElement('td');td.className='num'+(i===3&&v?' high':'')+(i===1&&Number(v)<45000?' gross-low':'');td.textContent=label;tr.append(td);});frag.append(tr);}pileBody.append(frag);}
+    const pileTotal=$('pileTotals');pileTotal.replaceChildren();if(pileGroups.length){const tr=document.createElement('tr'),label=document.createElement('td');label.textContent='TOTAL';tr.append(label);const productBlank=document.createElement('td');productBlank.textContent='';tr.append(productBlank);
+      const pileBruto=pileGroups.reduce((s,g)=>s+g.bruto,0),pileAverage=data.length?pileBruto/data.length:0,underRecords=data.filter(r=>num(r.bruto)<45000),underGross=underRecords.reduce((s,r)=>s+num(r.bruto),0),underAverage=underRecords.length?underGross/underRecords.length:null,grossValues=data.map(r=>num(r.bruto)),maxGross=grossValues.length?Math.max(...grossValues):null,minGross=grossValues.length?Math.min(...grossValues):null,pileCount=data.filter(r=>norm(r.remito_origen)).length,pileHigh=data.filter(r=>num(r.bruto)>45000).length;
+      for(const v of [fmt.format(pileBruto),fmt.format(pileAverage),fmt.format(pileCount),fmt.format(pileHigh),pileCount?pctFmt.format(pileHigh/pileCount*100)+'%':'—',fmt.format(underRecords.length),underAverage===null?'—':fmt.format(underAverage),maxGross===null?'—':fmt.format(maxGross),minGross===null?'—':fmt.format(minGross)]){const td=document.createElement('td');td.className='num';td.textContent=v;tr.append(td);}pileTotal.append(tr);}
+    $('status').textContent=`Mostrando ${fmt.format(filtered.length)} de ${fmt.format(rows.length)} grupos agrupados por origen, pila, producto, remito y remito de origen.`;
+  }
+  async function load(){
+    $('error').style.display='none';$('updated').textContent='Actualizando…';$('refresh').disabled=true;
+    try{const response=await fetch(API_URL,{cache:'no-store'});if(!response.ok)throw new Error(`El Worker respondió ${response.status}.`);const json=await response.json();if(!Array.isArray(json.fletes))throw new Error('El JSON no contiene la lista esperada "fletes".');records=json.fletes;populateFilters(records);render();const date=json.fecha_actualizacion?new Date(json.fecha_actualizacion):null;$('updated').textContent=date&&!Number.isNaN(date.getTime())?`Actualizado: ${date.toLocaleString('es-UY')}`:`${fmt.format(records.length)} registros cargados`;
+    }catch(err){$('updated').textContent='No se pudieron cargar los datos';$('error').textContent=`No fue posible consultar los datos en Cloudflare. ${err.message} Revisá que el Worker esté desplegado y que ALLOWED_ORIGINS incluya el dominio de GitHub Pages.`;$('error').style.display='block';$('rows').innerHTML='<tr><td class="empty" colspan="7">No se pudieron cargar los datos.</td></tr>';$('tableMeta').textContent='Error al cargar';}
+    finally{$('refresh').disabled=false;}
+  }
+  ['year','month','monthName','fortnight'].forEach(id=>$(id).addEventListener('change',()=>{updateOriginOptions();render();}));
+  $('origin').addEventListener('change',render);$('search').addEventListener('input',render);
+  $('clear').addEventListener('click',()=>{controls.forEach(id=>$(id).value='');$('search').value='';updateOriginOptions();render();});
+  $('refresh').addEventListener('click',load);
+  document.querySelectorAll('thead th[data-key]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.key;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1;}render();}));
+  load();
+})();
+</script>
+</body>
+</html>
