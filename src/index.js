@@ -1,5 +1,8 @@
 const API_PATH = "/api/liquidacion-fletes";
-const ALLOWED_ORIGIN = "https://adolfocabral0712.github.io";
+const ALLOWED_ORIGINS = new Set([
+  "https://adolfocabral0712.github.io",
+  "https://control-bruto-pilas.fas-uy.workers.dev",
+]);
 
 function corsHeaders(origin) {
   const headers = new Headers({
@@ -7,7 +10,7 @@ function corsHeaders(origin) {
     "Vary": "Origin",
   });
 
-  if (origin === ALLOWED_ORIGIN) {
+  if (ALLOWED_ORIGINS.has(origin)) {
     headers.set("Access-Control-Allow-Origin", origin);
   }
 
@@ -34,7 +37,7 @@ export default {
       return new Response("Not found", { status: 404, headers });
     }
 
-    if (origin && origin !== ALLOWED_ORIGIN) {
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
       return jsonResponse({ error: "Origen no autorizado." }, 403, headers);
     }
 
