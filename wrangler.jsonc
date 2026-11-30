@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "control-bruto-pilas",
+  "main": "index.js",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://adolfocabral0712.github.io"
+  },
+  "secrets": {
+    "required": ["DROPBOX_JSON_URL"]
+  }
+}
