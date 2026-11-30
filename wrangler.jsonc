@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "control-bruto-pilas",
-  "main": "index.js",
+  "main": "src/index.js",
   "compatibility_date": "2026-11-30",
   "workers_dev": true,
   "observability": {
