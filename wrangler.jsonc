@@ -1,8 +1,8 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "bruto-pilas",
+  "name": "control-bruto-pilas",
   "main": "src/index.js",
-  "compatibility_date": "2026-11-30",
+  "compatibility_date": "2026-06-01",
   "workers_dev": true,
   "observability": {
     "enabled": true
@@ -10,8 +10,5 @@
   "assets": {
     "directory": "./public",
     "run_worker_first": ["/api/*"]
-  },
-  "secrets": {
-    "required": ["DROPBOX_JSON_URL"]
   }
 }
