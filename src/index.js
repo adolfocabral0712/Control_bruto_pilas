@@ -36,10 +36,7 @@ export default {
     const headers = corsHeaders(origin, allowedOrigins);
 
     if (url.pathname !== API_PATH) {
-      return new Response("Not found", {
-        status: 404,
-        headers,
-      });
+      return new Response("Not found", { status: 404, headers });
     }
 
     if (origin && !allowedOrigins.includes(origin)) {
@@ -55,10 +52,7 @@ export default {
       headers.set("Access-Control-Allow-Headers", "Content-Type");
       headers.set("Access-Control-Max-Age", "86400");
 
-      return new Response(null, {
-        status: 204,
-        headers,
-      });
+      return new Response(null, { status: 204, headers });
     }
 
     if (request.method !== "GET") {
@@ -73,10 +67,7 @@ export default {
 
     if (!env.DROPBOX_JSON_URL) {
       return jsonResponse(
-        {
-          error:
-            "Falta configurar el Secret DROPBOX_JSON_URL en Cloudflare.",
-        },
+        { error: "Falta configurar el Secret DROPBOX_JSON_URL en Cloudflare." },
         500,
         headers,
       );
@@ -84,17 +75,13 @@ export default {
 
     try {
       const upstream = await fetch(env.DROPBOX_JSON_URL, {
-        headers: {
-          Accept: "application/json",
-        },
+        headers: { Accept: "application/json" },
         cache: "no-store",
       });
 
       if (!upstream.ok) {
         return jsonResponse(
-          {
-            error: `Dropbox respondió con estado ${upstream.status}.`,
-          },
+          { error: `Dropbox respondió con estado ${upstream.status}.` },
           502,
           headers,
         );
@@ -115,10 +102,7 @@ export default {
 
       if (!data || !Array.isArray(data.fletes)) {
         return jsonResponse(
-          {
-            error:
-              'El JSON no contiene la lista esperada "fletes".',
-          },
+          { error: 'El JSON no contiene la lista esperada "fletes".' },
           502,
           headers,
         );
@@ -136,9 +120,7 @@ export default {
       });
     } catch {
       return jsonResponse(
-        {
-          error: "No se pudo consultar el archivo de datos de Dropbox.",
-        },
+        { error: "No se pudo consultar el archivo de datos de Dropbox." },
         502,
         headers,
       );
