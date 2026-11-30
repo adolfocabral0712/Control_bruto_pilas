@@ -1,3 +1,35 @@
+const API_PATH = "/api/liquidacion-fletes";
+const ALLOWED_ORIGIN = "https://adolfocabral0712.github.io";
+
+function corsHeaders(origin) {
+  const headers = new Headers({
+    "Cache-Control": "no-store",
+    "Vary": "Origin",
+  });
+
+  if (origin === ALLOWED_ORIGIN) {
+    headers.set("Access-Control-Allow-Origin", origin);
+  }
+
+  return headers;
+}
+
+function jsonResponse(data, status, headers) {
+  const responseHeaders = new Headers(headers);
+  responseHeaders.set("Content-Type", "application/json; charset=utf-8");
+
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: responseHeaders,
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const origin = request.headers.get("Origin") || "";
+    const headers = corsHeaders(origin);
+
     if (url.pathname !== API_PATH) {
       return new Response("Not found", { status: 404, headers });
     }
